@@ -2,266 +2,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101010">
-<title>VOID AI — Your Intelligence Workspace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#141414">
+    <title>VOID AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div>
-<div class="particles" id="particles"></div>
-
 <div class="app">
 
-<aside class="sidebar" id="sidebar">
-    <div class="brand">
-        <div class="brand-mark">V</div>
-        <span>VOID<span class="orange"> AI</span></span>
-        <button id="closeSidebar" class="mobile-close">×</button>
-    </div>
-
-    <button class="new-chat" id="newChat">
-        <span>＋</span> New conversation <kbd>⌘ K</kbd>
-    </button>
-
-    <div class="nav-label">WORKSPACE</div>
-
-    <nav class="nav">
-        <button class="nav-item selected" data-tool="Chat">
-            <span class="nav-icon">◈</span> Chat
-            <span class="nav-arrow">↗</span>
-        </button>
-        <button class="nav-item" data-tool="Image Studio">
-            <span class="nav-icon">▧</span> Image Studio
-        </button>
-        <button class="nav-item" data-tool="Coding">
-            <span class="nav-icon">⌘</span> Coding
-        </button>
-        <button class="nav-item" data-tool="Roblox Studio">
-            <span class="nav-icon">◇</span> Roblox Studio
-        </button>
-        <button class="nav-item" data-tool="Research">
-            <span class="nav-icon">◎</span> Research
-        </button>
-    </nav>
-
-    <div class="nav-label section-label">YOUR SPACE</div>
-
-    <nav class="nav">
-        <button class="nav-item" data-tool="Projects">
-            <span class="nav-icon">▣</span> Projects
-        </button>
-        <button class="nav-item" data-tool="Library">
-            <span class="nav-icon">▤</span> Library
-        </button>
-        <button class="nav-item" data-tool="History">
-            <span class="nav-icon">◷</span> History
-        </button>
-    </nav>
-
-    <div class="sidebar-spacer"></div>
-
-    <div class="plan-card">
-        <div class="plan-top">
-            <span class="plan-star">✧</span>
-            <span>THE VOID EXPERIENCE</span>
-        </div>
-        <strong>More possibilities.</strong>
-        <p>Discover everything VOID AI has to offer.</p>
-        <button data-tool="Plans">Explore plans <span>↗</span></button>
-    </div>
-
-    <button class="account" data-tool="Account">
-        <div class="avatar">V</div>
-        <div class="account-text">
-            <strong>Guest account</strong>
-            <span>Sign in to get started</span>
-        </div>
-        <span class="account-menu">···</span>
-    </button>
-</aside>
-
-<div class="overlay" id="overlay"></div>
-
-<main class="main">
-
-<header class="topbar">
-    <div class="top-left">
-        <button class="mobile-menu" id="openSidebar">☰</button>
-        <span class="page-label" id="pageLabel">Workspace <span>/</span> Chat</span>
-    </div>
-
-    <div class="top-right">
-        <div class="system-status"><span></span> Systems ready</div>
-        <button class="signin" data-tool="Account">Sign in</button>
-        <button class="get-started" data-tool="Account">Get started <span>↗</span></button>
-    </div>
-</header>
-
-<div class="dashboard-scroll" id="dashboard">
-
-<section class="hero" id="hero">
-
-    <div class="hero-content">
-        <div class="hero-tag">
-            <span class="live-dot"></span>
-            A NEW KIND OF INTELLIGENCE
+    <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+            <a href="#" class="brand"><span class="brand-icon">V</span> VOID<span class="brand-ai">AI</span></a>
+            <button class="icon-button close-sidebar" id="closeSidebar">×</button>
         </div>
 
-        <h1>Your ideas.<br><span>Without limits.</span></h1>
+        <button class="new-chat" data-page="chat">＋ New conversation</button>
 
-        <p class="hero-description">
-            Think bigger. Create freely. Build something extraordinary.
-            Your intelligence workspace starts here.
-        </p>
+        <nav class="navigation">
+            <p class="nav-heading">WORKSPACE</p>
 
-        <div class="hero-actions">
-            <button class="hero-primary" id="startChat">
-                Start creating <span>↗</span>
-            </button>
-            <button class="hero-secondary" data-tool="Image Studio">
-                Explore tools
+            <button class="nav-item active" data-page="chat"><span class="nav-icon">◈</span> Chat</button>
+            <button class="nav-item" data-page="images"><span class="nav-icon">▧</span> Image Studio</button>
+            <button class="nav-item" data-page="coding"><span class="nav-icon">⌘</span> Coding</button>
+            <button class="nav-item" data-page="roblox"><span class="nav-icon">◇</span> Roblox Studio</button>
+            <button class="nav-item" data-page="research"><span class="nav-icon">⌕</span> Research</button>
+
+            <p class="nav-heading nav-gap">YOUR WORK</p>
+
+            <button class="nav-item" data-page="projects"><span class="nav-icon">▱</span> Projects</button>
+            <button class="nav-item" data-page="library"><span class="nav-icon">▤</span> Library</button>
+            <button class="nav-item" data-page="history"><span class="nav-icon">◷</span> History</button>
+
+            <p class="nav-heading nav-gap">ACCOUNT</p>
+
+            <button class="nav-item" data-page="plans"><span class="nav-icon">✧</span> Plans & upgrades</button>
+            <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <span class="upgrade-icon">✧</span>
+                <span><strong>Explore VOID AI</strong><small>Discover what's possible.</small></span>
+            </div>
+            <button class="account-button" data-page="settings">
+                <span class="avatar">V</span>
+                <span class="account-info"><strong>Guest account</strong><small>Sign in or create account</small></span>
+                <span class="account-menu">···</span>
             </button>
         </div>
-    </div>
+    </aside>
 
-    <div class="hero-visual" aria-hidden="true">
-        <div class="orb orb-back"></div>
-        <div class="orb orb-front"></div>
-        <div class="orb-ring ring-one"></div>
-        <div class="orb-ring ring-two"></div>
-        <div class="orb-core">V</div>
-        <span class="visual-caption">INTELLIGENCE / 001</span>
-    </div>
-</section>
+    <main class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-button menu-button" id="openSidebar">☰</button>
+                <span class="mobile-brand">VOID<span>AI</span></span>
+                <span class="model-label" id="pageLabel">VOID AI <span class="model-version">PREVIEW</span></span>
+            </div>
+            <div class="topbar-right">
+                <button class="topbar-button" data-page="settings">Sign in</button>
+                <button class="topbar-button primary-button" data-page="plans">Explore plans</button>
+            </div>
+        </header>
 
-<section class="tools-section">
-    <div class="section-header">
-        <div>
-            <div class="section-kicker">YOUR WORKSPACE</div>
-            <h2>What would you like to do?</h2>
+        <div class="page-container">
+
+            <!-- CHAT -->
+            <section class="page active" id="page-chat">
+                <div class="welcome-content">
+                    <div class="welcome-symbol">V</div>
+                    <div class="eyebrow">YOUR SPACE FOR INTELLIGENCE</div>
+                    <h1>Think beyond<br><span>what's possible.</span></h1>
+                    <p class="welcome-description">Explore ideas, solve problems and create something extraordinary.</p>
+
+                    <div class="suggestions">
+                        <button class="suggestion" data-prompt="Help me brainstorm some creative ideas."><strong>✳ Brainstorm ideas</strong><small>Explore something new</small></button>
+                        <button class="suggestion" data-prompt="Help me write something professional."><strong>✎ Write something</strong><small>Turn thoughts into words</small></button>
+                        <button class="suggestion" data-prompt="Explain a difficult topic simply."><strong>◎ Learn something</strong><small>Understand new concepts</small></button>
+                        <button class="suggestion" data-prompt="Help me plan a project from scratch."><strong>⌘ Build something</strong><small>Bring ideas to life</small></button>
+                    </div>
+                </div>
+                <div class="messages" id="messages"></div>
+                <div class="composer">
+                    <textarea id="messageInput" placeholder="Message VOID AI..." rows="2"></textarea>
+                    <div class="composer-bottom">
+                        <button class="tool-button" data-page="library">＋ Attach</button>
+                        <span class="composer-model">◈ Default model</span>
+                        <button class="send-button" id="sendButton">↑</button>
+                    </div>
+                </div>
+                <p class="disclaimer">VOID AI is in preview. AI responses will be enabled when the AI engine is connected.</p>
+            </section>
+
+            <!-- IMAGE STUDIO -->
+            <section class="page" id="page-images">
+                <div class="page-heading">
+                    <span class="eyebrow">CREATE WITHOUT LIMITS</span>
+                    <h1>Image <span>Studio.</span></h1>
+                    <p>Turn your imagination into visuals.</p>
+                </div>
+                <div class="studio-panel">
+                    <label>Describe your image</label>
+                    <textarea placeholder="Describe what you want VOID AI to create..."></textarea>
+                    <div class="studio-options">
+                        <div><label>Aspect ratio</label><select><option>Square · 1:1</option><option>Landscape · 16:9</option><option>Portrait · 9:16</option></select></div>
+                        <div><label>Style</label><select><option>Automatic</option><option>Photorealistic</option><option>Digital art</option><option>3D render</option><option>Illustration</option></select></div>
+                        <div><label>Variations</label><select><option>1 image</option><option>2 images</option><option>4 images</option></select></div>
+                    </div>
+                    <button class="action-button" data-notice="Image generation will be enabled when we connect the image engine.">✧ Generate image</button>
+                </div>
+                <div class="section-heading"><h2>Your creations</h2><span>Recently generated</span></div>
+                <div class="empty-panel"><span>▧</span><h3>Your gallery starts here</h3><p>Images you generate will appear here.</p></div>
+            </section>
+
+            <!-- CODING -->
+            <section class="page" id="page-coding">
+                <div class="page-heading">
+                    <span class="eyebrow">BUILD SOMETHING GREAT</span>
+                    <h1>Code with <span>VOID.</span></h1>
+                    <p>Your development workspace for writing and understanding code.</p>
+                </div>
+                <div class="studio-panel">
+                    <label>What are you building?</label>
+                    <textarea placeholder="Describe the code, feature or problem you need help with..."></textarea>
+                    <div class="studio-options">
+                        <div><label>Language</label><select><option>JavaScript</option><option>HTML / CSS</option><option>Python</option><option>Lua</option><option>TypeScript</option><option>Other</option></select></div>
+                        <div><label>Task</label><select><option>Write code</option><option>Debug code</option><option>Explain code</option><option>Improve code</option></select></div>
+                    </div>
+                    <button class="action-button" data-notice="Coding assistance will be enabled when the AI engine is connected.">⌘ Start coding</button>
+                </div>
+                <div class="empty-panel"><span>⌘</span><h3>Your coding workspace</h3><p>Your code projects and sessions will appear here.</p></div>
+            </section>
+
+            <!-- ROBLOX -->
+            <section class="page" id="page-roblox">
+                <div class="page-heading">
+                    <span class="eyebrow">CREATE YOUR NEXT EXPERIENCE</span>
+                    <h1>Roblox <span>Studio.</span></h1>
+                    <p>Build, script and develop Roblox experiences with VOID AI.</p>
+                </div>
+                <div class="roblox-hero">
+                    <div class="roblox-mark">R</div>
+                    <div><h2>Your Roblox development assistant.</h2><p>From Lua scripts to complete game systems, bring your Roblox ideas to life.</p></div>
+                    <span class="coming-tag">IN DEVELOPMENT</span>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card"><span>⌘</span><h3>Lua scripting</h3><p>Create and improve Roblox scripts.</p></div>
+                    <div class="feature-card"><span>◇</span><h3>Game systems</h3><p>Plan and build gameplay features.</p></div>
+                    <div class="feature-card"><span>⚙</span><h3>Debugging</h3><p>Find problems and understand errors.</p></div>
+                    <div class="feature-card"><span>↗</span><h3>Studio connection</h3><p>Connect VOID AI to Roblox Studio through a plugin.</p></div>
+                </div>
+                <button class="action-button" data-notice="The Roblox Studio plugin is planned for a later development stage.">Explore integration</button>
+            </section>
+
+            <!-- RESEARCH -->
+            <section class="page" id="page-research">
+                <div class="page-heading">
+                    <span class="eyebrow">DISCOVER MORE</span>
+                    <h1>Research <span>anything.</span></h1>
+                    <p>Explore topics, organise findings and understand the bigger picture.</p>
+                </div>
+                <div class="studio-panel">
+                    <label>What would you like to research?</label>
+                    <textarea placeholder="Enter a topic or question to investigate..."></textarea>
+                    <button class="action-button" data-notice="Research will be enabled when the AI and web search services are connected.">⌕ Start research</button>
+                </div>
+                <div class="empty-panel"><span>⌕</span><h3>Your research starts here</h3><p>Your saved research will appear here.</p></div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section class="page" id="page-projects">
+                <div class="page-heading">
+                    <span class="eyebrow">YOUR WORKSPACE</span>
+                    <h1>Your <span>projects.</span></h1>
+                    <p>Keep your ideas, conversations and creations organised.</p>
+                </div>
+                <div class="section-heading"><h2>All projects</h2><button class="small-action" data-notice="Project creation will be connected to your account database later.">＋ New project</button></div>
+                <div class="empty-panel"><span>▱</span><h3>No projects yet</h3><p>Create a project to keep related work together.</p></div>
+            </section>
+
+            <!-- LIBRARY -->
+            <section class="page" id="page-library">
+                <div class="page-heading">
+                    <span class="eyebrow">YOUR COLLECTION</span>
+                    <h1>Your <span>library.</span></h1>
+                    <p>One place for your files, images and saved creations.</p>
+                </div>
+                <div class="library-tabs"><button class="selected">All files</button><button>Images</button><button>Documents</button></div>
+                <div class="empty-panel"><span>▤</span><h3>Your library is empty</h3><p>Generated images and uploaded files will be stored here.</p></div>
+            </section>
+
+            <!-- HISTORY -->
+            <section class="page" id="page-history">
+                <div class="page-heading">
+                    <span class="eyebrow">LOOK BACK</span>
+                    <h1>Conversation <span>history.</span></h1>
+                    <p>Return to your previous conversations.</p>
+                </div>
+                <div id="historyPage" class="empty-panel"><span>◷</span><h3>No conversations yet</h3><p>Your conversation history will appear here.</p></div>
+            </section>
+
+            <!-- PLANS -->
+            <section class="page" id="page-plans">
+                <div class="page-heading">
+                    <span class="eyebrow">UNLOCK MORE POSSIBILITIES</span>
+                    <h1>Choose your <span>VOID.</span></h1>
+                    <p>Find the level of intelligence and creativity that suits you.</p>
+                </div>
+                <div class="plans-grid">
+                    <div class="plan-card"><span class="plan-label">GET STARTED</span><h2>Free</h2><p>Explore the essentials.</p><h3>£0 <small>/ month</small></h3><ul><li>AI conversations</li><li>Basic coding tools</li><li>Limited image generation</li></ul><button class="plan-button" data-notice="Free access will be configured with our account system.">Get started</button></div>
+                    <div class="plan-card featured"><span class="plan-label">EVERYDAY AI</span><h2>Plus</h2><p>More room to explore.</p><h3>Coming soon</h3><ul><li>Higher usage limits</li><li>More image generations</li><li>Advanced tools</li></ul><button class="plan-button" data-notice="Plus subscriptions are not available yet.">Explore Plus</button></div>
+                    <div class="plan-card"><span class="plan-label">POWER USERS</span><h2>Pro</h2><p>More power for your work.</p><h3>Coming soon</h3><ul><li>Advanced models</li><li>Higher image limits</li><li>Research and coding tools</li></ul><button class="plan-button" data-notice="Pro subscriptions are not available yet.">Explore Pro</button></div>
+                    <div class="plan-card"><span class="plan-label">CREATORS</span><h2>Creator</h2><p>Build bigger ideas.</p><h3>Coming soon</h3><ul><li>Roblox development tools</li><li>Creator workspace</li><li>Advanced integrations</li></ul><button class="plan-button" data-notice="Creator subscriptions are not available yet.">Explore Creator</button></div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page" id="page-settings">
+                <div class="page-heading">
+                    <span class="eyebrow">MAKE IT YOURS</span>
+                    <h1>Your <span>settings.</span></h1>
+                    <p>Manage your VOID AI experience.</p>
+                </div>
+                <div class="settings-list">
+                    <div class="setting-row"><div><h3>Appearance</h3><p>Choose how VOID AI looks.</p></div><select><option>Dark</option><option>Light (coming soon)</option><option>System (coming soon)</option></select></div>
+                    <div class="setting-row"><div><h3>Account</h3><p>Manage your profile and personal details.</p></div><span class="setting-value">Not signed in</span></div>
+                    <div class="setting-row"><div><h3>Security</h3><p>Passkeys, sign-in methods and account protection.</p></div><span class="setting-value">Coming soon</span></div>
+                    <div class="setting-row"><div><h3>Subscription</h3><p>Manage your plan and usage.</p></div><button class="small-action" data-page="plans">View plans</button></div>
+                    <div class="setting-row"><div><h3>About VOID AI</h3><p>Platform information and version.</p></div><span class="setting-value">Preview</span></div>
+                </div>
+            </section>
+
         </div>
-        <span class="section-count">01 — 05</span>
-    </div>
-
-    <div class="tools-grid">
-
-        <button class="tool-card featured" data-tool="Chat">
-            <div class="card-top">
-                <div class="tool-symbol">◈</div>
-                <span class="card-number">01</span>
-            </div>
-            <div class="card-content">
-                <h3>AI Chat</h3>
-                <p>Explore ideas, ask questions and have meaningful conversations.</p>
-            </div>
-            <div class="card-footer">
-                <span>START A CONVERSATION</span><b>↗</b>
-            </div>
-        </button>
-
-        <button class="tool-card" data-tool="Image Studio">
-            <div class="card-top">
-                <div class="tool-symbol">▧</div>
-                <span class="card-number">02</span>
-            </div>
-            <div class="card-content">
-                <h3>Image Studio</h3>
-                <p>Bring your imagination to life with AI-generated imagery.</p>
-            </div>
-            <div class="card-footer">
-                <span>CREATE IMAGES</span><b>↗</b>
-            </div>
-        </button>
-
-        <button class="tool-card" data-tool="Coding">
-            <div class="card-top">
-                <div class="tool-symbol">⌘</div>
-                <span class="card-number">03</span>
-            </div>
-            <div class="card-content">
-                <h3>Coding</h3>
-                <p>Write, understand, improve and debug your code.</p>
-            </div>
-            <div class="card-footer">
-                <span>BUILD SOMETHING</span><b>↗</b>
-            </div>
-        </button>
-
-        <button class="tool-card" data-tool="Roblox Studio">
-            <div class="card-top">
-                <div class="tool-symbol">◇</div>
-                <span class="card-number">04</span>
-            </div>
-            <div class="card-content">
-                <h3>Roblox Studio</h3>
-                <p>Develop Roblox games, scripts and complete systems.</p>
-            </div>
-            <div class="card-footer">
-                <span>ENTER STUDIO</span><b>↗</b>
-            </div>
-        </button>
-
-        <button class="tool-card" data-tool="Research">
-            <div class="card-top">
-                <div class="tool-symbol">◎</div>
-                <span class="card-number">05</span>
-            </div>
-            <div class="card-content">
-                <h3>Research</h3>
-                <p>Explore information, investigate topics and discover insights.</p>
-            </div>
-            <div class="card-footer">
-                <span>START RESEARCH</span><b>↗</b>
-            </div>
-        </button>
-
-    </div>
-</section>
-
-<section class="bottom-section">
-    <div class="bottom-card">
-        <div>
-            <div class="section-kicker">YOUR NEXT PROJECT</div>
-            <h2>Make something<br><span>extraordinary.</span></h2>
-            <p>Your next big idea could start with one conversation.</p>
-        </div>
-        <button id="bottomStart">Start a project ↗</button>
-    </div>
-</section>
-
-<footer class="footer">
-    <span>© 2026 VOID AI</span>
-    <span>BUILT FOR WHAT'S NEXT.</span>
-</footer>
-
+    </main>
 </div>
 
-<section class="chat-workspace hidden" id="chatWorkspace">
-    <div class="chat-intro">
-        <div class="section-kicker">VOID INTELLIGENCE</div>
-        <h1>What are we<br><span>thinking about?</span></h1>
-        <p>Start a new conversation with VOID AI.</p>
-    </div>
-    <div class="chat-messages" id="chatMessages"></div>
-    <div class="chat-composer">
-        <textarea id="messageInput" placeholder="Ask VOID AI anything..." rows="2"></textarea>
-        <div class="composer-actions">
-            <span>AI engine not connected yet</span>
-            <button id="sendButton">↑</button>
-        </div>
-    </div>
-    <p class="chat-disclaimer">VOID AI preview · Responses will be available once the AI engine is connected.</p>
-</section>
-
-</main>
-</div>
-
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 <div class="toast" id="toast"></div>
 <script src="script.js"></script>
 </body>
