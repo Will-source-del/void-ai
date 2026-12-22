@@ -4,52 +4,232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
-    <title>VOID AI — Your Intelligence</title>
+    <meta name="theme-color" content="#141414">
+    <meta name="description" content="VOID AI — A new space for intelligence, creativity and ideas.">
+
+    <title>VOID AI — Think beyond.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="app">
-        <aside class="sidebar">
-            <div class="brand">VOID<span> AI</span></div>
+<div class="app">
 
-            <button class="new-chat">+ New chat</button>
+    <aside class="sidebar" id="sidebar">
 
-            <div class="sidebar-section">
-                <p>YOUR CHATS</p>
-                <div class="empty-history">Your conversations will appear here.</div>
+        <div class="brand-row">
+            <a href="#" class="brand">
+                <span class="brand-icon">V</span>
+                VOID<span class="brand-ai">AI</span>
+            </a>
+
+            <button class="icon-button close-sidebar" id="closeSidebar" aria-label="Close sidebar">×</button>
+        </div>
+
+        <button class="new-chat" id="newChat">
+            <span>＋</span>
+            New conversation
+            <span class="shortcut">⌘ K</span>
+        </button>
+
+        <nav class="navigation">
+            <p class="nav-heading">WORKSPACE</p>
+
+            <button class="nav-item active" type="button">
+                <span class="nav-icon">◈</span>
+                Chat
+            </button>
+
+            <button class="nav-item" type="button" data-notice="Projects are coming soon.">
+                <span class="nav-icon">▧</span>
+                Projects
+            </button>
+
+            <button class="nav-item" type="button" data-notice="Your library is coming soon.">
+                <span class="nav-icon">▤</span>
+                Library
+            </button>
+
+            <div class="history-heading">
+                <p class="nav-heading">RECENT CONVERSATIONS</p>
             </div>
 
-            <div class="sidebar-bottom">
-                <button class="profile">Sign in to VOID AI</button>
+            <div class="history-list" id="historyList">
+                <p class="history-empty">Your conversations will appear here.</p>
             </div>
-        </aside>
+        </nav>
 
-        <main class="main">
-            <header class="topbar">
-                <span>VOID AI</span>
-                <button class="sign-in">Sign in</button>
-            </header>
+        <div class="sidebar-bottom">
 
-            <section class="welcome">
+            <button class="upgrade-card" type="button" data-notice="VOID AI plans are coming soon.">
+                <span class="upgrade-icon">✧</span>
+                <span>
+                    <strong>Explore VOID AI</strong>
+                    <small>Something new is coming.</small>
+                </span>
+                <span class="upgrade-arrow">↗</span>
+            </button>
+
+            <button class="account-button" type="button" data-notice="Account registration is coming soon.">
+                <span class="avatar">V</span>
+                <span class="account-info">
+                    <strong>Guest account</strong>
+                    <small>Sign in or create account</small>
+                </span>
+                <span class="account-menu">···</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="icon-button menu-button" id="openSidebar" aria-label="Open sidebar">☰</button>
+                <span class="mobile-brand">VOID<span>AI</span></span>
+                <span class="model-label">VOID AI <span class="model-version">PREVIEW</span></span>
+            </div>
+
+            <div class="topbar-right">
+                <button class="topbar-button" type="button" data-notice="Account registration is coming soon.">
+                    Sign in
+                </button>
+                <button class="topbar-button primary-button" type="button" data-notice="Account registration is coming soon.">
+                    Get started
+                </button>
+            </div>
+
+        </header>
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
                 <div class="welcome-content">
-                    <h1>What can I help you with?</h1>
-                    <p>Your space to think, create and explore.</p>
 
-                    <div class="chat-box">
-                        <textarea placeholder="Message VOID AI..."></textarea>
-                        <button class="send">↑</button>
+                    <div class="welcome-symbol">
+                        <span>V</span>
                     </div>
 
-                    <div class="disclaimer">
-                        VOID AI can make mistakes. Check important information.
+                    <div class="eyebrow">
+                        <span class="status-dot"></span>
+                        YOUR SPACE FOR INTELLIGENCE
                     </div>
+
+                    <h1>
+                        Think beyond<br>
+                        <span>what's possible.</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        A new perspective starts here. Explore ideas,
+                        solve problems and create something extraordinary.
+                    </p>
+
+                    <div class="suggestions">
+
+                        <button class="suggestion" data-prompt="Help me brainstorm some creative ideas.">
+                            <span class="suggestion-icon">✳</span>
+                            <span>
+                                <strong>Brainstorm ideas</strong>
+                                <small>Explore something new</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion" data-prompt="Help me write something professional.">
+                            <span class="suggestion-icon">✎</span>
+                            <span>
+                                <strong>Write something</strong>
+                                <small>Turn thoughts into words</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion" data-prompt="Explain a difficult topic to me in simple terms.">
+                            <span class="suggestion-icon">◎</span>
+                            <span>
+                                <strong>Learn something</strong>
+                                <small>Understand new concepts</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion" data-prompt="Help me plan a new project from scratch.">
+                            <span class="suggestion-icon">⌘</span>
+                            <span>
+                                <strong>Build something</strong>
+                                <small>Bring your ideas to life</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                    </div>
+
                 </div>
-            </section>
-        </main>
-    </div>
+
+            </div>
+
+            <div class="conversation-screen hidden" id="conversationScreen">
+                <div class="messages" id="messages"></div>
+            </div>
+
+        </section>
+
+        <footer class="composer-section">
+
+            <div class="composer" id="composer">
+
+                <textarea
+                    id="messageInput"
+                    rows="1"
+                    placeholder="Message VOID AI..."
+                    aria-label="Message VOID AI"
+                ></textarea>
+
+                <div class="composer-bottom">
+
+                    <div class="composer-tools">
+                        <button class="tool-button" type="button" data-notice="File uploads are coming soon.">
+                            ＋ <span>Attach</span>
+                        </button>
+
+                        <button class="tool-button model-selector" type="button" data-notice="Model selection is coming soon.">
+                            ◈ <span>Default model</span>⌄
+                        </button>
+                    </div>
+
+                    <button class="send-button" id="sendButton" aria-label="Send message">
+                        ↑
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="disclaimer">
+                VOID AI is currently in preview. AI responses will be available once the engine is connected.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="toast" id="toast"></div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
